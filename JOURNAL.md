@@ -168,3 +168,27 @@ I also updated the reset button on GPIO 19 so that holding it clears the RAM and
  -  OLED Screen Overflow: Trying to show SSID, MAC, vendor, RSSI, threat level, and probe counts on one small screen caused text to overlap and clip off the edges. Splitting the UI across 4 switchable screens solved this perfectly.
  -  Wi-Fi Dropped Packets: Before adding the FreeRTOS queue, testing in an area with 5 active smartphones caused the ESP32 to drop over half the probes due to I2C blocking. Making the callback separate from the display completely resolved the drops.
  -  I do not have an oled at hand to test the display but i have verified that everything used to work on wokwi and gemini also says it should work perfectly.
+
+ ---
+
+ # November 24- Day 7 (45 mins)
+
+**Demo video**
+Here is the working demo on the real ESP32: https://gofile.io/d/yVKVzqSd
+It's also in the GitHub repo as a downloadable video.
+
+### What I did
+
+After the reviewer asked for a working demo, I tested the code on my ESP32 and recorded a screen capture of it running. I also added serial printing for the other screens. Before this the Serial Monitor only printed screen 0 (the live probe feed), and since I don't own an OLED, I had no way to show screens 1 to 3. I used AI to help with the serial printing code.
+
+The screens are now:
+- Screen 1: stats (total probes, unique devices, uptime, storage status)
+- Screen 2: most suspicious device so far
+- Screen 3: details of the last probe (MAC type, vendor, proximity)
+
+### What the demo shows
+- Uploading the sketch from the Arduino IDE to the ESP32 (COM4, 115200 baud)
+- Real probe requests arriving with MAC, vendor, RSSI and proximity
+- Randomized MACs being flagged
+- Repeat sightings counted per MAC, with a LOW threat level
+- The unique device count growing over time
