@@ -1,4 +1,4 @@
-# Journal (26 hrs)
+# Journal (26 hrs 45 mins)
 
 ## July 28 - Day 1 (2 hrs)
 
