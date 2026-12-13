@@ -1,4 +1,4 @@
-# Journal (26 hrs 45 mins)
+# Journal (26 hrs 55 mins)
 
 ## July 28 - Day 1 (2 hrs)
 
@@ -192,3 +192,9 @@ The screens are now:
 - Randomized MACs being flagged
 - Repeat sightings counted per MAC, with a LOW threat level
 - The unique device count growing over time
+
+---
+
+# December 13 - Day 8 (10 mins)
+** Youtube demo video** - [link](https://www.youtube.com/watch?v=jSC_DPpdC-g)
+Recorded the irl demo video today which displays all of the above stuff.
