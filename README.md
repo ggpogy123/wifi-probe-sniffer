@@ -10,6 +10,9 @@ A passive radio scanner made with ESP32 that intercepts WiFi probe requests from
 ## Wokwi Simulation
 [Click here to open the wokwi simulation](https://wokwi.com/projects/470809395237056513)
 
+## Live Demo
+[Youtube](https://www.youtube.com/watch?v=jSC_DPpdC-g)
+
 
 
 ## Journal
