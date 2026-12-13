@@ -63,7 +63,7 @@ struct OUIEntry {
   const char vendor[20];
 };
 
-const OUIEntry ouiTable[] PROGMEM = {
+const OUIEntry ouiTable[] PROGMEM={
   {"00:00:0c", "Cisco"},
   {"00:03:93", "Apple"},
   {"00:05:02", "Apple"},
@@ -285,6 +285,37 @@ void printSerial(){
   else if (lastThreat=="MED") Serial.println("!! DEVICE KEEPS REAPPEARING !!");
   else if (lastThreat=="LOW") Serial.println("!! SEEN NEARBY TWICE !!");
   Serial.println("-----------------------------------");
+}
+
+void printScreenSerial(){
+  Serial.println("===================================");
+  if (currentScreen==0){
+    Serial.println("[Screen 0: Live Probe]");
+    Serial.printf("SSID:   %s\n", lastSSID.length()>0 ? lastSSID.c_str() : "(hidden)");
+    Serial.printf("MAC:    %s\n", lastMAC.c_str());
+    Serial.printf("Vendor: %s\n", lastVendor.c_str());
+    Serial.printf("RSSI:   %d dBm | %s | Threat: %s\n", lastRSSI, lastProximity.c_str(), lastThreat.c_str());
+  } else if (currentScreen==1){
+    Serial.println("[Screen 1: Stats]");
+    Serial.printf("Total Probes:   %d\n", probeCount);
+    Serial.printf("Unique Devices: %d\n", uniqueCount);
+    Serial.printf("Uptime:         %s\n", getUptime().c_str());
+    Serial.printf("Logged:         %s\n", fsAvailable ? "YES" : "NO");
+  } else if (currentScreen==2){
+    MACEntry s=getMostSuspicious();
+    Serial.println("[Screen 2: Most Suspicious]");
+    Serial.printf("MAC:    %s\n", s.mac.c_str());
+    Serial.printf("Vendor: %s\n", s.vendor.c_str());
+    Serial.printf("Seen:   %dx | Threat: %s\n", s.count, getThreatLevel(s.mac).c_str());
+    Serial.printf("Rand:   %s | Proximity: %s\n", s.randomized ? "YES" : "NO", getProximity(s.rssi).c_str());
+  } else if (currentScreen==3){
+    Serial.println("[Screen 3: Last Probe]");
+    Serial.printf("MAC:       %s\n", lastMAC.c_str());
+    Serial.printf("Proximity: %s\n", lastProximity.c_str());
+    Serial.printf("Vendor:    %s\n", lastVendor.c_str());
+    Serial.printf("Rand MAC:  %s\n", lastRandomized ? "YES" : "NO");
+  }
+  Serial.println("===================================");
 }
 
 void drawScreen0(){
@@ -512,6 +543,7 @@ void loop(){
   if (digitalRead(BUTTON_NEXT)==LOW){
     currentScreen=(currentScreen+1)%TOTAL_SCREENS;
     updateDisp();
+    printScreenSerial();
     delay(300);
   }
 
